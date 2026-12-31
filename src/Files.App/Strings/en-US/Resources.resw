@@ -4999,4 +4999,13 @@
   <data name="InvalidSettingLine" xml:space="preserve">
     <value>{0} (line {1})</value>
   </data>
+  <data name="PreviewPopupOffline" xml:space="preserve">
+    <value>{0} (not running)</value>
+  </data>
+  <data name="PreviewPopupProvider" xml:space="preserve">
+    <value>Preview app</value>
+  </data>
+  <data name="PreviewPopupProviderDescription" xml:space="preserve">
+    <value>Choose a trusted Open Preview app to receive the file path when you preview a file.</value>
+  </data>
 </root>

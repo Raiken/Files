@@ -112,6 +112,9 @@ IDXGIDevice
 DCompositionCreateDevice
 IDCompositionDevice
 GetNamedSecurityInfo
+GetSecurityInfo
+GetNamedPipeServerSessionId
+SYSTEM_MANDATORY_LABEL_ACE
 ConvertSidToStringSid
 ConvertStringSidToSid
 SetNamedSecurityInfo

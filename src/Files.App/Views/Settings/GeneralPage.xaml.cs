@@ -17,6 +17,9 @@ namespace Files.App.Views.Settings
 			Unloaded += (_, _) => ViewModel.StopListening();
 		}
 
+		private async void OnPreviewProvidersOpened(object sender, object e)
+			=> await ViewModel.LoadPreviewProvidersAsync();
+
 		private void RemoveStartupPage(object sender, RoutedEventArgs e)
 		{
 			if (sender is FrameworkElement { DataContext: PageOnStartupViewModel page })

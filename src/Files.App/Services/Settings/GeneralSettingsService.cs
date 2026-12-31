@@ -11,6 +11,12 @@ namespace Files.App.Services.Settings
 			RegisterSettingsContext(settingsSharingContext);
 		}
 
+		public string OpenPreviewProviderId
+		{
+			get => Get(string.Empty);
+			set => Set(value);
+		}
+
 		public bool OpenSpecificPageOnStartup
 		{
 			get => Get(false);

@@ -358,5 +358,10 @@ namespace Files.App.Data.Contracts
 		/// Gets or sets a value indicating whether smooth scrolling is enabled.
 		/// </summary>
 		bool EnableSmoothScrolling { get; set; }
+
+		/// <summary>
+		/// Open Preview provider selected by the user. Empty keeps automatic provider selection.
+		/// </summary>
+		string OpenPreviewProviderId { get; set; }
 	}
 }

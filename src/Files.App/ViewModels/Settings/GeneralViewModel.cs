@@ -132,6 +132,9 @@ namespace Files.App.ViewModels.Settings
 		private void RefreshSettings(string? name = null)
 		{
 			var settings = UserSettingsService.GeneralSettingsService;
+			if (name is null or nameof(IGeneralSettingsService.OpenPreviewProviderId))
+				_ = LoadPreviewProvidersAsync();
+
 			if (name is null or nameof(IGeneralSettingsService.DateTimeFormat))
 			{
 				SetProperty(ref selectedDateTimeFormatIndex, (int)settings.DateTimeFormat, nameof(SelectedDateTimeFormatIndex));

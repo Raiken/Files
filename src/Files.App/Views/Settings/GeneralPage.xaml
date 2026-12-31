@@ -48,6 +48,20 @@
 				</uc:ComboBoxEx>
 			</wctcontrols:SettingsCard>
 
+			<wctcontrols:SettingsCard
+				Description="{helpers:ResourceString Name=PreviewPopupProviderDescription}"
+				Header="{helpers:ResourceString Name=PreviewPopupProvider}">
+				<wctcontrols:SettingsCard.HeaderIcon>
+					<FontIcon Glyph="&#xE890;" />
+				</wctcontrols:SettingsCard.HeaderIcon>
+				<uc:ComboBoxEx
+					AutomationProperties.AutomationId="PreviewPopupProviderComboBox"
+					AutomationProperties.Name="{helpers:ResourceString Name=PreviewPopupProvider}"
+					DropDownOpened="OnPreviewProvidersOpened"
+					ItemsSource="{x:Bind ViewModel.PreviewProviders, Mode=OneWay}"
+					SelectedIndex="{x:Bind ViewModel.PreviewProviderIndex, Mode=TwoWay}" />
+			</wctcontrols:SettingsCard>
+
 			<!--  Date settings  -->
 			<wctcontrols:SettingsCard
 				HorizontalAlignment="Stretch"

@@ -113,6 +113,7 @@ namespace Files.App.Services.Settings
 			export.Remove(nameof(GeneralSettingsService.PathHistoryList));
 			export.Remove(nameof(GeneralSettingsService.PreviousSearchQueriesList));
 			export.Remove(nameof(GeneralSettingsService.PreviousArchiveExtractionLocations));
+			export.Remove(nameof(GeneralSettingsService.OpenPreviewProviderId));
 
 			return JsonSettingsSerializer!.SerializeToJson(export, UserSettingsJsonSerializationContext.Default.DictionaryStringJsonElement);
 		}
@@ -124,11 +125,17 @@ namespace Files.App.Services.Settings
 				string s => (JsonSettingsSerializer?.DeserializeFromJson(s, UserSettingsJsonSerializationContext.Default.DictionaryStringJsonElement) ?? [])
 					.ToDictionary(x => x.Key, x => (object?)x.Value),
 				IDictionary<string, JsonElement> d => d.ToDictionary(x => x.Key, x => (object?)x.Value),
-				IDictionary<string, object?> d => d,
+				IDictionary<string, object?> d => new Dictionary<string, object?>(d),
 				_ => new Dictionary<string, object?>(),
 			};
 
-			if (!settingsImport.IsEmpty() && base.ImportSettings(settingsImport))
+			// A backup cannot choose which local app receives file paths.
+			settingsImport.Remove(nameof(GeneralSettingsService.OpenPreviewProviderId));
+			if (settingsImport.IsEmpty())
+				return false;
+
+			settingsImport[nameof(GeneralSettingsService.OpenPreviewProviderId)] = GeneralSettingsService.OpenPreviewProviderId;
+			if (base.ImportSettings(settingsImport))
 			{
 				foreach (var item in settingsImport)
 				{
