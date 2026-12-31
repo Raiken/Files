@@ -84,7 +84,8 @@ namespace Files.App.Services.PreviewPopupProviders
 
 				using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
 				timeout.CancelAfter(500);
-				if (verb == "Toggle" ? !LocalFile(path, timeout.Token) : path.Length != 0)
+				var requiresFile = verb == "Toggle" || (verb == "Switch" && path.Length != 0);
+				if (requiresFile ? !LocalFile(path, timeout.Token) : path.Length != 0)
 					return false;
 
 				using var identity = WindowsIdentity.GetCurrent();
@@ -96,7 +97,7 @@ namespace Files.App.Services.PreviewPopupProviders
 				using var pipe = new NamedPipeClientStream(".", $"{Prefix}{id}.{user.Value}.{session}",
 					PipeDirection.Out, PipeOptions.Asynchronous, TokenImpersonationLevel.Identification);
 				await pipe.ConnectAsync(500, timeout.Token).ConfigureAwait(false);
-				if (!Trusted(pipe.SafePipeHandle, user, session))
+				if (!Trusted(pipe.SafePipeHandle, user, session) || timeout.IsCancellationRequested)
 					return false;
 
 				await pipe.WriteAsync(Utf8.GetBytes(line + "\n"), timeout.Token).ConfigureAwait(false);
